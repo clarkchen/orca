@@ -7,6 +7,7 @@ import {
   type BotItemActivityEntry
 } from '../../../../src/shared/bots/bot-item-activity'
 import { botItemActorName } from '../../../../src/shared/bots/bot-item-actor-name'
+import { botItemReferenceWords } from '../../../../src/shared/bots/bot-item-references'
 import type { Bot } from '../../../../src/shared/bot-types'
 import { linkedWaitsOnly } from '../../../../src/shared/automations/item-wait-events'
 import type { BotItem, BotItemEvent } from '../../../../src/shared/bots/bot-items'
@@ -83,7 +84,7 @@ export function MobileBotItemEventLine({
       )
     }
     case 'status': {
-      const note = str(data.note)
+      const note = botItemReferenceWords(str(data.note))
       const closed = (value: unknown) => value === 'done' || value === 'canceled'
       const reopened = closed(data.from) && !closed(data.to)
       return (

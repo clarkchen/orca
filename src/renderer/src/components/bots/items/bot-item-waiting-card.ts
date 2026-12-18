@@ -2,6 +2,7 @@
 import type { Translate } from '@/i18n/use-translate'
 import type { AutomationLabelTrigger } from '../../../../../shared/automations/automation-wait-label'
 import type { BotItem, BotItemLinkView } from '../../../../../shared/bots/bot-items'
+import { botItemReferenceWords } from '../../../../../shared/bots/bot-item-references'
 
 export type BotItemAutomationLink = Extract<BotItemLinkView, { kind: 'automation' }>
 
@@ -131,7 +132,7 @@ export function botItemWaitingCard(
           })
       : base
 
-  const rawNote = item.wait?.text.trim() ?? ''
+  const rawNote = botItemReferenceWords(item.wait?.text.trim() ?? '')
   if (!rawNote) {
     return { heading, note: null }
   }

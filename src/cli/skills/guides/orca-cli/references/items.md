@@ -5,7 +5,7 @@ Items are where your owner checks where work stands and makes decisions. Every c
 ## Writing style & links
 
 - Write items to be skimmed: lead with what changed or what you need; put long reports in a file or link. Item text renders Markdown.
-- To point people at an item, link its title to `item:<number>`, as the `Link as:` line of `ORCA bot item show <n>` shows; Orca turns it into a clickable link that opens the item. Titles become that link's words, so write them as the work in plain words.
+- To point people at an item, link its title to `item:<number>`, as the `Link as:` line of `ORCA bot item show <n>` shows; Orca turns it into a clickable link that opens the item. Write that link every time you name another item in a comment, a `--note` or a chat reply, including one another bot owns or just opened for you; a bare number such as "item 789" opens nothing. Titles become that link's words, so write them as the work in plain words.
 - Outside Items (chat, Slack, Linear, or GitHub), name the work in plain words from its item's title so people can act without looking up a number. Use an item number only for an Orca CLI command or internal tracking, never as the work's only name. If you do not have the title, do not invent one: say only what available context supports.
 
 ## Creating, reading & linking items
@@ -39,7 +39,7 @@ ORCA bot item set <n> --status needs-you --comment '<why: a few short lines or a
 ## Waiting & status transitions
 
 - **In progress**: workers you start (reviewers included) are your own work — keep the item `In progress`, never `Waiting`. Do not leave an item `In progress` when nothing is running for it; set it back to `In progress` when you pick work up again (starting a worker does that for you).
-- **Waiting**: only when work waits on something outside you, your workers, and your owner (a usage-limit reset, CI with no worker on it, a deploy, a teammate's review or reply). Set `ORCA bot item set <n> --status waiting --note '<what it waits on>'`. Before doing so, ensure something will wake you (a wait, reminder, or auto-continue) and name it in `--note`; link the wait (`ORCA automations create ... --item <n>` or `ORCA bot item link <n> automation:<id>`) and link what it waits on (a PR or workflow run URL) with `ORCA bot item link <n> <link>`. If nothing is set to wake you, Orca checks back after 3 days.
+- **Waiting**: only when work waits on something outside you, your workers, and your owner (a usage-limit reset, CI with no worker on it, a deploy, a teammate's review or reply). Set `ORCA bot item set <n> --status waiting --note '<what it waits on>'`. Before doing so, ensure something will wake you (a wait, reminder, or auto-continue) and name it in `--note`; link the wait (`ORCA automations create ... --item <n>` or `ORCA bot item link <n> automation:<id>`) and link what it waits on (a PR or workflow run URL) with `ORCA bot item link <n> <link>`. When it waits on another item, write that item's `item:<number>` link in `--note`. If nothing is set to wake you, Orca checks back after 3 days.
 - **Needs you**: only for your owner; an open question keeps it there while your workers run.
 - Change an item's status only when its work changes state, not just to say you looked.
 

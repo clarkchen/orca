@@ -11,6 +11,7 @@ import {
   type BotItem
 } from '../../../../src/shared/bots/bot-items'
 import { botItemStatusName } from '../../../../src/shared/bots/bot-item-status-name'
+import { botItemReferenceWords } from '../../../../src/shared/bots/bot-item-references'
 import { botItemQuestionLine } from '../../../../src/shared/bots/bot-item-ask'
 import { stripSentImagePromptMarkers } from '../../../../src/shared/native-chat/transcript/images/native-chat-sent-image-prompt-markers'
 import { ListRow } from '../../components/list/ListGroup'
@@ -81,7 +82,9 @@ export function MobileBotItemRow({
   const question = asking
     ? itemQuestionLine(item, t)
     : !snoozed && item.status === 'waiting'
-      ? item.wait?.text
+      ? item.wait
+        ? botItemReferenceWords(item.wait.text)
+        : undefined
       : undefined
   const subtitleLines = answers ? 3 : asking ? 2 : 1
   const Check = checked ? CircleCheck : Circle

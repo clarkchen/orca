@@ -16,6 +16,7 @@ import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { botItemActivityAt, type BotItem } from '../../../../../shared/bots/bot-items'
 import type { Bot } from '../../../../../shared/bot-types'
 import { botItemQuestionLine } from '../../../../../shared/bots/bot-item-ask'
+import { botItemReferenceWords } from '../../../../../shared/bots/bot-item-references'
 import { structuralValuesEqual } from '../../../../../shared/collections/structural-value-equality'
 import { BotRowHoverCard } from '../BotPanelRow'
 import { BotItemNumberColumn } from './BotItemNumberColumn'
@@ -201,7 +202,7 @@ function BotItemRowView({
           ) : wait ? (
             <>
               <p className="font-medium text-foreground">{item.title}</p>
-              <p className="mt-1 text-muted-foreground">{wait.text}</p>
+              <p className="mt-1 text-muted-foreground">{botItemReferenceWords(wait.text)}</p>
             </>
           ) : null
         }
@@ -274,7 +275,9 @@ function BotItemRowView({
               ? waitingCard.note
                 ? `${waitingCard.heading}. ${waitingCard.note}`
                 : waitingCard.heading
-              : wait?.text}
+              : wait
+                ? botItemReferenceWords(wait.text)
+                : null}
         </span>
       ) : null}
       {closed ? null : (

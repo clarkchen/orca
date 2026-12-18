@@ -8,7 +8,7 @@ import {
   rewriteItemLinks,
   type ItemLinkTreeNode
 } from '../../../cloud/packages/connector-contract/src/item-links'
-import { botItemReference } from './bot-item-references'
+import { botItemReference, botItemReferenceWords } from './bot-item-references'
 
 // The machine's parser (remark-parse) over the shared walker; the connector runs the same corpus.
 const corpus = z
@@ -53,6 +53,13 @@ describe('item links in Markdown', () => {
     const pathTitle = botItemReference('Clean C:\\temp\\', 7)
     expect(rewriteItemLinks(pathTitle, parse(pathTitle), () => ({ url: 'https://o.test/7' }))).toBe(
       '[Clean C:\\\\temp\\\\](https://o.test/7)'
+    )
+  })
+
+  it('reads a written item link back as its words where no Markdown is drawn', () => {
+    const note = `Waits on ${botItemReference('Clean C:\\temp [copy]', 726)} and [docs](https://o.test)`
+    expect(botItemReferenceWords(note)).toBe(
+      'Waits on Clean C:\\temp (copy) and [docs](https://o.test)'
     )
   })
 })

@@ -14,6 +14,15 @@ export function botItemReference(title: string, number: number): string {
   return `[${words || `#${number}`}](item:${number})`
 }
 
+const ITEM_LINK = /\[((?:\\.|[^\]\\])*)\]\(item:[1-9]\d{0,9}\)/g
+
+/** `text` for a surface that draws no Markdown: each item link as its words alone. */
+export function botItemReferenceWords(text: string): string {
+  return text.includes('](item:')
+    ? text.replace(ITEM_LINK, (_link, words: string) => words.replace(/\\(.)/g, '$1'))
+    : text
+}
+
 /** The item number an `item:<number>` link target names, else null. */
 export function botItemReferenceNumber(target: string | null | undefined): number | null {
   const match = ITEM_TARGET.exec(target ?? '')

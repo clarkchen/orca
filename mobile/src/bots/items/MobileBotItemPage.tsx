@@ -18,6 +18,7 @@ import {
   type BotItem
 } from '../../../../src/shared/bots/bot-items'
 import { botItemStatusName } from '../../../../src/shared/bots/bot-item-status-name'
+import { botItemReferenceWords } from '../../../../src/shared/bots/bot-item-references'
 import { isBotItemReplyingTo } from '../../../../src/shared/bots/bot-item-replying'
 import type { BotChatTreeWorker } from '../../../../src/shared/bots/bot-chat-tree'
 import { ListGroup, SectionHeader } from '../../components/list/ListGroup'
@@ -276,7 +277,7 @@ export function MobileBotItemPage({
                 <ListRow
                   title={t('bots.items.field.status', 'Status')}
                   {...(item.status === 'waiting' && item.wait
-                    ? { subtitle: item.wait.text, subtitleLines: 0 }
+                    ? { subtitle: botItemReferenceWords(item.wait.text), subtitleLines: 0 }
                     : {})}
                   accessory={
                     <View style={styles.value}>

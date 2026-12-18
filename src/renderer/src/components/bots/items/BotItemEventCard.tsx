@@ -35,6 +35,8 @@ import { botItemStatusName } from './bot-item-status-name'
 import { BotItemActivityCard, BotItemActorAvatar } from './BotItemActivityCard'
 import { BotItemStatusIcon } from './BotItemStatusIcon'
 import { BotItemLinkedRefs } from './BotItemLinkedRefs'
+import { BOT_ITEM_MARKDOWN_MUTED, BotItemMarkdown } from './BotItemMarkdown'
+import { botItemReferenceWords } from '../../../../../shared/bots/bot-item-references'
 import { ItemWaitEndedLine, ItemWaitSetLine } from './ItemWaitLines'
 import { formatBotItemSnoozeTime } from './bot-item-snooze-time'
 import { NativeChatMessageTimestamp } from '../../native-chat/messages/rows/NativeChatMessageTimestamp'
@@ -342,7 +344,7 @@ function OrcaEventRow({
       {/* Any long word (a path, a URL, a linked ref) wraps, so the page never scrolls sideways. */}
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         {sentence}
-        {note ? `: ${note}` : null}
+        {note ? `: ${botItemReferenceWords(note)}` : null}
         <EditDiffs event={event} openFields={openFields} />
       </div>
       {/* A narrow list puts the time under the line, so dates don't squeeze it. */}
@@ -419,7 +421,7 @@ export function BotItemEventCard({
     <BotItemActivityCard {...card} heading={sentence}>
       {note || opened ? (
         <div className={BOT_ITEM_EVENT_BODY}>
-          {note}
+          {note ? <BotItemMarkdown text={note} className={BOT_ITEM_MARKDOWN_MUTED} /> : null}
           <EditDiffs event={event} openFields={openFields} />
         </div>
       ) : null}
